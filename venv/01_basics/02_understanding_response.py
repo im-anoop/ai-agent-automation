@@ -14,3 +14,23 @@ response = client.models.generate_content(
 )
 
 print(response.text)
+print(response.model_dump_json(indent=2))
+
+print("\n--- AI Response ---")
+print(response.text)
+
+print("\n--- Model Information ---")
+print("Model:", response.model_version)
+
+if response.candidates:
+    print("Role:", response.candidates[0].content.role)
+    print("Finish Reason:", response.candidates[0].finish_reason)
+
+print("\n--- Token Usage ---")
+
+usage = response.usage_metadata
+
+if usage:
+    print("Input Tokens:", usage.prompt_token_count)
+    print("Output Tokens:", usage.candidates_token_count)
+    print("Total Tokens:", usage.total_token_count)
